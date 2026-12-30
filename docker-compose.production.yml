@@ -1,0 +1,36 @@
+volumes:
+  pg_data_taski:
+  static_taski:
+  media_taski:
+
+services:
+  db:
+    image: postgres:13
+    env_file: .env
+    volumes:
+      - pg_data_taski:/var/lib/postgresql/data
+
+  backend:
+    image: volodjjan/taski_backend:latest
+    env_file: .env
+    depends_on:
+      - db
+    volumes:
+      - static_taski:/app/static_backend
+      - media_taski:/app/media
+
+  frontend:
+    image: volodjjan/taski_frontend:latest
+    env_file: .env
+    command: cp -r /app/build/. /frontend_static/
+    volumes:
+      - static_taski:/frontend_static
+
+  gateway:
+    image: volodjjan/taski_gateway:latest
+    env_file: .env
+    ports:
+      - 127.0.0.1:8081:80
+    volumes:
+      - static_taski:/staticfiles
+      - media_taski:/media
