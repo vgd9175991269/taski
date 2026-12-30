@@ -33,4 +33,5 @@ services:
       - 127.0.0.1:8081:80
     volumes:
       - static_taski:/staticfiles
+      - static_taski:/frontend_static
       - media_taski:/media
